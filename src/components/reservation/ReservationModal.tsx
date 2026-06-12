@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { siteConfig, navLinks } from "@/lib/data";
+import { siteConfig } from "@/lib/data";
 import { useReservation } from "./ReservationContext";
 
 export function ReservationModal() {
