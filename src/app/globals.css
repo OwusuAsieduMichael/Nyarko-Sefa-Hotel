@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #1a1a1a;
+  --color-charcoal-light: #2d2d2d;
+  --color-gold: #c4a35a;
+  --color-gold-light: #d4b872;
+  --color-ivory: #f8f5f0;
+  --color-ivory-muted: #e8e4dc;
+  --color-forest: #2c4a3e;
+  --color-forest-light: #3d6354;
+
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-charcoal text-ivory antialiased;
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-ivory;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+  }
+
+  .luxury-transition {
+    transition: all 600ms var(--ease-luxury);
+  }
+
+  .gold-line {
+    @apply h-px w-16 bg-gold;
+  }
+
+  .section-padding {
+    @apply px-6 py-24 md:px-12 md:py-32 lg:px-20 lg:py-40;
+  }
+
+  .container-luxury {
+    @apply mx-auto max-w-[1400px];
+  }
+}
+
+/* Custom scrollbar for luxury feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4a35a;
+  border-radius: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
